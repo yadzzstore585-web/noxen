@@ -96,6 +96,20 @@ describe('extractGroupMetadata member_share_group_history_mode', () => {
 	})
 })
 
+describe('extractGroupMetadata allow_admin_reports', () => {
+	it('is true when the server sends the node', () => {
+		const group = minimalGroupNode()
+		group.content = [{ tag: 'allow_admin_reports', attrs: {} }]
+		const meta = extractGroupMetadata({ tag: 'iq', attrs: { type: 'result' }, content: [group] })
+		expect(meta.allowAdminReports).toBe(true)
+	})
+
+	it('is false when the server does not send it', () => {
+		const meta = extractGroupMetadata({ tag: 'iq', attrs: { type: 'result' }, content: [minimalGroupNode()] })
+		expect(meta.allowAdminReports).toBe(false)
+	})
+})
+
 const captureThrow = (fn: () => unknown): unknown => {
 	try {
 		fn()

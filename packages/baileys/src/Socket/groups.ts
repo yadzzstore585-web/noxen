@@ -317,6 +317,9 @@ export const makeGroupsSocket = (config: SocketConfig) => {
 		groupMemberAddMode: async (jid: string, mode: 'admin_add' | 'all_member_add') => {
 			await groupQuery(jid, 'set', [{ tag: 'member_add_mode', attrs: {}, content: mode }])
 		},
+		groupAdminReports: async (jid: string, allow: boolean) => {
+			await groupQuery(jid, 'set', [{ tag: allow ? 'allow_admin_reports' : 'not_allow_admin_reports', attrs: {} }])
+		},
 		/**
 		 * Sets who may send the recent message history to new members.
 		 * WA Web changes this with the MEX mutation WAWebMexUpdateGroupPropertyJobMutation.
@@ -413,6 +416,7 @@ export const extractGroupMetadata = (result: BinaryNode) => {
 		linkedParent: getBinaryNodeChild(group, 'linked_parent')?.attrs.jid || undefined,
 		restrict: !!getBinaryNodeChild(group, 'locked'),
 		announce: !!getBinaryNodeChild(group, 'announcement'),
+		allowAdminReports: !!getBinaryNodeChild(group, 'allow_admin_reports'),
 		isCommunity: !!getBinaryNodeChild(group, 'parent'),
 		isCommunityAnnounce: !!getBinaryNodeChild(group, 'default_sub_group'),
 		joinApprovalMode: !!getBinaryNodeChild(group, 'membership_approval_mode'),
